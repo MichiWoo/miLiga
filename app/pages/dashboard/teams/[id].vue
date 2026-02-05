@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowLeft, Save, Trash2 } from 'lucide-vue-next'
+import { ArrowLeft, Save, Trash2, Upload, X } from 'lucide-vue-next'
 
 definePageMeta({
   middleware: 'auth'
@@ -8,29 +8,47 @@ definePageMeta({
 const route = useRoute()
 const router = useRouter()
 const supabase = useSupabaseClient()
+const { uploadFile, deleteFile } = useStorage()
 
 const teamId = route.params.id as string
 const loading = ref(false)
 const name = ref('')
 const coachName = ref('')
+const logoFile = ref<File | null>(null)
+const logoPreview = ref<string | null>(null)
+const existingLogoUrl = ref<string | null>(null)
 
-// Fetch team data
-const { data: team } = await useAsyncData(`team-${teamId}`, async () => {
+const team = ref<any>(null)
+
+onMounted(async () => {
   const { data } = await supabase
     .from('teams')
     .select('*')
     .eq('id', teamId)
     .single()
-  return data
-})
-
-// Populate form
-watchEffect(() => {
-  if (team.value) {
-    name.value = team.value.name || ''
-    coachName.value = team.value.coach_name || ''
+  
+  team.value = data
+  if (data) {
+    name.value = data.name || ''
+    coachName.value = data.coach_name || ''
+    existingLogoUrl.value = data.logo_url || null
+    logoPreview.value = data.logo_url || null
   }
 })
+
+const handleFileChange = (event: Event) => {
+  const target = event.target as HTMLInputElement
+  const file = target.files?.[0]
+  if (file) {
+    logoFile.value = file
+    logoPreview.value = URL.createObjectURL(file)
+  }
+}
+
+const removeLogo = () => {
+  logoFile.value = null
+  logoPreview.value = null
+}
 
 const handleUpdateTeam = async () => {
   if (!name.value) return
@@ -38,11 +56,27 @@ const handleUpdateTeam = async () => {
   try {
     loading.value = true
     
+    let logoUrl = existingLogoUrl.value
+    
+    // Upload new logo if selected
+    if (logoFile.value) {
+      // Delete old logo if exists
+      if (existingLogoUrl.value) {
+        await deleteFile('teams', existingLogoUrl.value)
+      }
+      logoUrl = await uploadFile('teams', 'logos', logoFile.value)
+    } else if (!logoPreview.value && existingLogoUrl.value) {
+      // Logo was removed
+      await deleteFile('teams', existingLogoUrl.value)
+      logoUrl = null
+    }
+    
     const { error } = await supabase
       .from('teams')
       .update({
         name: name.value,
         coach_name: coachName.value || null,
+        logo_url: logoUrl,
       })
       .eq('id', teamId)
 
@@ -60,6 +94,10 @@ const handleDeleteTeam = async () => {
   if (!confirm('¿Estás seguro de eliminar este equipo? Esta acción no se puede deshacer.')) return
 
   try {
+    // Delete logo if exists
+    if (existingLogoUrl.value) {
+      await deleteFile('assets', existingLogoUrl.value)
+    }
     await supabase.from('teams').delete().eq('id', teamId)
     router.push('/dashboard/teams')
   } catch (error: any) {
@@ -90,6 +128,47 @@ const handleDeleteTeam = async () => {
             </CardDescription>
           </CardHeader>
           <CardContent class="space-y-4">
+            <!-- Logo Upload -->
+            <div class="space-y-2">
+              <Label>Logo del Equipo</Label>
+              <div class="flex items-center gap-4">
+                <div class="w-20 h-20 rounded-lg border-2 border-dashed border-muted-foreground/25 flex items-center justify-center overflow-hidden bg-muted/50">
+                  <img 
+                    v-if="logoPreview" 
+                    :src="logoPreview" 
+                    alt="Logo preview"
+                    class="w-full h-full object-cover"
+                  />
+                  <Upload v-else class="w-8 h-8 text-muted-foreground/50" />
+                </div>
+                <div class="flex-1">
+                  <input 
+                    type="file" 
+                    accept="image/*" 
+                    class="hidden" 
+                    id="logo-upload"
+                    @change="handleFileChange"
+                  />
+                  <div class="flex gap-2">
+                    <Button variant="outline" size="sm" as-child>
+                      <label for="logo-upload" class="cursor-pointer">
+                        {{ logoPreview ? 'Cambiar' : 'Subir Logo' }}
+                      </label>
+                    </Button>
+                    <Button 
+                      v-if="logoPreview" 
+                      variant="ghost" 
+                      size="sm" 
+                      @click="removeLogo"
+                    >
+                      <X class="w-4 h-4" />
+                    </Button>
+                  </div>
+                  <p class="text-xs text-muted-foreground mt-1">PNG, JPG hasta 2MB</p>
+                </div>
+              </div>
+            </div>
+
             <div class="space-y-2">
               <Label for="name">Nombre del Equipo *</Label>
               <Input 

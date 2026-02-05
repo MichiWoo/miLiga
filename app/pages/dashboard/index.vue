@@ -71,13 +71,13 @@ const { data: league } = await useAsyncData('my-league', async () => {
               <CardTitle>Configuración Rápida</CardTitle>
             </CardHeader>
             <CardContent class="space-y-4">
-              <div class="flex items-center gap-3 p-3 rounded-lg border border-aquamarine-100 bg-aquamarine-50/50">
+              <NuxtLink to="/dashboard/teams" class="flex items-center gap-3 p-3 rounded-lg border border-aquamarine-100 bg-aquamarine-50/50 hover:bg-aquamarine-100 transition-colors cursor-pointer">
                 <div class="w-8 h-8 rounded-full bg-aquamarine-200 flex items-center justify-center text-aquamarine-700">1</div>
                 <div class="flex-1">
                   <p class="text-sm font-medium">Registrar Equipos</p>
                   <p class="text-xs text-muted-foreground">Añade los primeros clubes.</p>
                 </div>
-              </div>
+              </NuxtLink>
               <div class="flex items-center gap-3 p-3 rounded-lg border border-pale-sky-100 bg-pale-sky-50/50 grayscale opacity-50">
                 <div class="w-8 h-8 rounded-full bg-pale-sky-200 flex items-center justify-center text-pale-sky-700">2</div>
                 <div class="flex-1">

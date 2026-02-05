@@ -7,39 +7,57 @@ definePageMeta({
 
 const supabase = useSupabaseClient()
 
-// Get current user's league
-const { data: league } = await useAsyncData('my-league', async () => {
-  const { data: { session } } = await supabase.auth.getSession()
-  if (!session?.user) return null
-  
-  const { data } = await supabase
-    .from('leagues')
-    .select('id, name')
-    .eq('owner_id', session.user.id)
-    .single()
-  return data
-})
+const league = ref<any>(null)
+const teams = ref<any[]>([])
+const loading = ref(true)
 
-// Get teams for this league
-const { data: teams, refresh: refreshTeams } = await useAsyncData('teams', async () => {
-  if (!league.value?.id) return []
-  
-  const { data } = await supabase
-    .from('teams')
-    .select('*')
-    .eq('league_id', league.value.id)
-    .order('name')
-  return data || []
+onMounted(async () => {
+  try {
+    const { data: { session } } = await supabase.auth.getSession()
+    if (!session?.user) return
+
+    const { data: leagueData } = await supabase
+      .from('leagues')
+      .select('id, name')
+      .eq('owner_id', session.user.id)
+      .single()
+    
+    league.value = leagueData
+
+    if (leagueData?.id) {
+      const { data: teamsData } = await supabase
+        .from('teams')
+        .select('*')
+        .eq('league_id', leagueData.id)
+        .order('name')
+      
+      teams.value = teamsData || []
+    }
+  } catch (error) {
+    console.error('Error loading teams:', error)
+  } finally {
+    loading.value = false
+  }
 })
 
 const searchQuery = ref('')
 const filteredTeams = computed(() => {
   if (!teams.value) return []
   if (!searchQuery.value) return teams.value
-  return teams.value.filter(team => 
+  return teams.value.filter((team: any) => 
     team.name.toLowerCase().includes(searchQuery.value.toLowerCase())
   )
 })
+
+const refreshTeams = async () => {
+  if (!league.value?.id) return
+  const { data } = await supabase
+    .from('teams')
+    .select('*')
+    .eq('league_id', league.value.id)
+    .order('name')
+  teams.value = data || []
+}
 
 const deleteTeam = async (teamId: string) => {
   if (!confirm('¿Estás seguro de eliminar este equipo?')) return

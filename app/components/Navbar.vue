@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Trophy, Menu, X, LayoutDashboard, LogOut } from 'lucide-vue-next'
+import { Trophy, Menu, X, LayoutDashboard, LogOut, User } from 'lucide-vue-next'
 
 const user = useSupabaseUser()
 const supabase = useSupabaseClient()
@@ -35,10 +35,27 @@ const handleLogout = async () => {
                 Mi Panel
               </NuxtLink>
             </Button>
-            <Button variant="outline" size="sm" @click="handleLogout">
-              <LogOut class="w-4 h-4 mr-2" />
-              Salir
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger as-child>
+                <Button variant="outline" size="sm">
+                  <User class="w-4 h-4 mr-2" />
+                  Mi Cuenta
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem as-child>
+                  <NuxtLink to="/dashboard/profile">
+                    <User class="w-4 h-4 mr-2" />
+                    Mi Perfil
+                  </NuxtLink>
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem @click="handleLogout">
+                  <LogOut class="w-4 h-4 mr-2" />
+                  Cerrar Sesión
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </template>
           <template v-else>
             <Button variant="ghost" size="sm" as-child>
