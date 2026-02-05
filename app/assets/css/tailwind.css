@@ -104,6 +104,66 @@
     --color-border: var(--border);
     --color-input: var(--input);
     --color-ring: var(--ring);
+    --color-aquamarine-50: #e9fcf7;
+    --color-aquamarine-100: #d2f9ee;
+    --color-aquamarine-200: #a6f2de;
+    --color-aquamarine-300: #79eccd;
+    --color-aquamarine-400: #4ce6bd;
+    --color-aquamarine-500: #20dfac;
+    --color-aquamarine-600: #19b38a;
+    --color-aquamarine-700: #138667;
+    --color-aquamarine-800: #0d5945;
+    --color-aquamarine-900: #062d22;
+    --color-aquamarine-950: #041f18;
+
+    --color-pearl-aqua-50: #eafbf9;
+    --color-pearl-aqua-100: #d5f6f3;
+    --color-pearl-aqua-200: #abede7;
+    --color-pearl-aqua-300: #81e4da;
+    --color-pearl-aqua-400: #57dbce;
+    --color-pearl-aqua-500: #2dd2c2;
+    --color-pearl-aqua-600: #24a89b;
+    --color-pearl-aqua-700: #1b7e74;
+    --color-pearl-aqua-800: #12544e;
+    --color-pearl-aqua-900: #092a27;
+    --color-pearl-aqua-950: #061d1b;
+
+    --color-pale-sky-50: #edf4f8;
+    --color-pale-sky-100: #dbe9f0;
+    --color-pale-sky-200: #b6d3e2;
+    --color-pale-sky-300: #92bdd3;
+    --color-pale-sky-400: #6da8c5;
+    --color-pale-sky-500: #4992b6;
+    --color-pale-sky-600: #3a7592;
+    --color-pale-sky-700: #2c576d;
+    --color-pale-sky-800: #1d3a49;
+    --color-pale-sky-900: #0f1d24;
+    --color-pale-sky-950: #0a141a;
+
+    --color-lavender-grey-50: #f1f1f3;
+    --color-lavender-grey-100: #e3e3e8;
+    --color-lavender-grey-200: #c8c8d0;
+    --color-lavender-grey-300: #acacb9;
+    --color-lavender-grey-400: #9191a1;
+    --color-lavender-grey-500: #75758a;
+    --color-lavender-grey-600: #5e5e6e;
+    --color-lavender-grey-700: #464653;
+    --color-lavender-grey-800: #2f2f37;
+    --color-lavender-grey-900: #17171c;
+    --color-lavender-grey-950: #101013;
+
+    --color-dusty-mauve-50: #f4f1f3;
+    --color-dusty-mauve-100: #e9e2e7;
+    --color-dusty-mauve-200: #d3c5cf;
+    --color-dusty-mauve-300: #bca9b7;
+    --color-dusty-mauve-400: #a68c9f;
+    --color-dusty-mauve-500: #906f87;
+    --color-dusty-mauve-600: #73596c;
+    --color-dusty-mauve-700: #564351;
+    --color-dusty-mauve-800: #3a2c36;
+    --color-dusty-mauve-900: #1d161b;
+    --color-dusty-mauve-950: #141013;
+
     --color-chart-1: var(--chart-1);
     --color-chart-2: var(--chart-2);
     --color-chart-3: var(--chart-3);
@@ -127,7 +187,7 @@
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
+    --primary: oklch(0.785 0.17 164);
     --primary-foreground: oklch(0.985 0 0);
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
@@ -189,10 +249,11 @@
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+    * {
+        @apply border-border outline-ring/50;
     }
-  body {
-    @apply bg-background text-foreground;
+
+    body {
+        @apply bg-background text-foreground;
     }
 }

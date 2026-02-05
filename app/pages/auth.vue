@@ -53,10 +53,10 @@ const handleSignUp = async () => {
 </script>
 
 <template>
-  <div class="flex min-h-screen items-center justify-center bg-muted/40 px-4 py-12">
+  <div class="flex min-h-screen items-center justify-center bg-lavender-grey-50 px-4 py-12 dark:bg-lavender-grey-950">
     <div class="w-full max-w-md space-y-8">
       <div class="text-center">
-        <h1 class="text-3xl font-bold tracking-tight text-foreground">MiSuperLiga</h1>
+        <h1 class="text-3xl font-bold tracking-tight text-aquamarine-600">MiSuperLiga</h1>
         <p class="mt-2 text-sm text-muted-foreground">
           Gestiona tu liga de fútbol de forma profesional
         </p>
