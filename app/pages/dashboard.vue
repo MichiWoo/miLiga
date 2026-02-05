@@ -1,16 +1,21 @@
 <script setup lang="ts">
+import { Settings, Plus, Trophy } from 'lucide-vue-next'
+
 definePageMeta({
   middleware: 'auth'
 })
 
-const user = useSupabaseUser()
 const supabase = useSupabaseClient()
 
 const { data: league } = await useAsyncData('my-league', async () => {
+  const { data: { session } } = await supabase.auth.getSession()
+  
+  if (!session?.user) return null
+  
   const { data } = await supabase
     .from('leagues')
     .select('*')
-    .eq('owner_id', user.value?.id)
+    .eq('owner_id', session.user.id)
     .single()
   return data
 })
