@@ -6,7 +6,7 @@ const router = useRouter()
 // Redirect if already logged in
 watchEffect(() => {
   if (user.value) {
-    router.push('/')
+    router.push('/dashboard')
   }
 })
 
