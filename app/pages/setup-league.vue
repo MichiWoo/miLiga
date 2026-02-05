@@ -23,7 +23,13 @@ watch(name, (newName) => {
 })
 
 const handleCreateLeague = async () => {
-  if (!user.value) return
+  // Get the current session to ensure we have the correct user ID
+  const { data: { session } } = await supabase.auth.getSession()
+  
+  if (!session?.user) {
+    alert('No hay sesión activa')
+    return
+  }
 
   try {
     loading.value = true
@@ -31,7 +37,7 @@ const handleCreateLeague = async () => {
     const { data, error } = await supabase
       .from('leagues')
       .insert({
-        owner_id: user.value.id,
+        owner_id: session.user.id,
         name: name.value,
         slug: slug.value,
         city: city.value,
